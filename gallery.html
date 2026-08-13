@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Collection - Estate Elite</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#241a00",
+                        "background": "#fbf9f9",
+                        "surface-dim": "#dbdad9",
+                        "inverse-surface": "#303031",
+                        "on-primary-container": "#858383",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#1c1b1b",
+                        "on-secondary-container": "#745c00",
+                        "surface-bright": "#fbf9f9",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "on-background": "#1b1c1c",
+                        "inverse-on-surface": "#f2f0f0",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#444748",
+                        "on-error": "#ffffff",
+                        "secondary-fixed": "#ffe088",
+                        "tertiary-fixed": "#e2e2e2",
+                        "surface-tint": "#5f5e5e",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "surface-container-high": "#e9e8e7",
+                        "on-primary": "#ffffff",
+                        "surface-variant": "#e4e2e2",
+                        "on-secondary-fixed-variant": "#574500",
+                        "surface": "#fbf9f9",
+                        "on-error-container": "#93000a",
+                        "secondary": "#735c00",
+                        "primary-fixed": "#e5e2e1",
+                        "secondary-fixed-dim": "#e9c349",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "primary": "#000000",
+                        "outline": "#747878",
+                        "inverse-primary": "#c8c6c5",
+                        "secondary-container": "#fed65b",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#c4c7c7",
+                        "on-surface": "#1b1c1c",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-container": "#1a1c1c",
+                        "on-primary-fixed-variant": "#474746",
+                        "surface-container-low": "#f5f3f3",
+                        "on-tertiary": "#ffffff",
+                        "tertiary": "#000000",
+                        "primary-container": "#1c1b1b",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "on-tertiary-container": "#838484",
+                        "surface-container-highest": "#e4e2e2",
+                        "surface-container": "#efeded"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1440px",
+                        "margin-desktop": "64px",
+                        "unit": "8px",
+                        "gutter": "24px",
+                        "margin-mobile": "20px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Montserrat"],
+                        "display-lg": ["Playfair Display"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "headline-md": ["Playfair Display"],
+                        "label-caps": ["Montserrat"],
+                        "headline-lg": ["Playfair Display"],
+                        "body-md": ["Montserrat"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "28px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+                        "display-lg": ["64px", { "lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "display-lg-mobile": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "500" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .property-card-hover { transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s ease; }
+        .property-card-hover:hover { transform: translateY(-4px); box-shadow: 0 10px 40px rgba(26, 26, 26, 0.05); }
+        .image-zoom-container { overflow: hidden; }
+        .image-zoom-container img { transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+        .property-card-hover:hover .image-zoom-container img { transform: scale(1.05); }
+        
+        /* Custom Checkbox */
+        .custom-checkbox { appearance: none; background-color: transparent; border: 1px solid #747878; width: 16px; height: 16px; border-radius: 0; cursor: pointer; transition: all 0.2s; position: relative; }
+        .custom-checkbox:checked { background-color: #000000; border-color: #000000; }
+        .custom-checkbox:checked::after { content: ''; position: absolute; left: 4px; top: 1px; width: 4px; height: 8px; border: solid white; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+        
+        /* Range Slider Base */
+        input[type=range] { -webkit-appearance: none; width: 100%; background: transparent; }
+        input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 16px; width: 16px; border-radius: 50%; background: #000000; cursor: pointer; margin-top: -7px; }
+        input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 2px; cursor: pointer; background: #e4e2e2; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-lg min-h-screen flex flex-col antialiased">
+<!-- TopNavBar Component -->
+<nav class="bg-background/80 dark:bg-background/80 backdrop-blur-md docked full-width top-0 sticky border-b border-outline-variant/30 flat no shadows flex justify-between items-center px-margin-mobile md:px-margin-desktop w-full h-20 z-50">
+<div class="font-display-lg-mobile md:font-display-lg text-headline-md md:text-headline-md tracking-tighter text-primary dark:text-on-background">
+            ESTATE ELITE
+        </div>
+<div class="hidden md:flex gap-8">
+<a class="font-label-caps text-label-caps uppercase tracking-widest text-on-surface-variant dark:text-on-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-300" href="#">Search</a>
+<a class="font-label-caps text-label-caps uppercase tracking-widest text-secondary dark:text-secondary-fixed border-b border-secondary pb-1 hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-300" href="#">Gallery</a>
+<a class="font-label-caps text-label-caps uppercase tracking-widest text-on-surface-variant dark:text-on-surface-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors duration-300" href="#">About Us</a>
+</div>
+<button class="hidden md:block bg-primary text-on-primary font-label-caps text-label-caps uppercase tracking-widest px-8 py-4 rounded-none hover:bg-secondary transition-colors duration-300 scale-95 duration-200 ease-in-out">
+            VIP Access
+        </button>
+<!-- Mobile Menu Icon (Placeholder for functionality) -->
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+</nav>
+<!-- Main Content -->
+<main class="flex-grow flex flex-col md:flex-row w-full max-w-container-max mx-auto relative pt-12 pb-24">
+<!-- Header / Hero Section (Spans full width above sidebar on mobile) -->
+<header class="w-full px-margin-mobile md:px-margin-desktop mb-12 md:mb-16 md:absolute md:top-12 md:left-0 md:z-10 pointer-events-none">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-4">The Collection</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">A curated portfolio of the world's most exceptional properties. Explore our global exclusive listings, defined by unparalleled luxury and architectural brilliance.</p>
+</header>
+<!-- Sidebar Filters -->
+<aside class="w-full md:w-1/4 lg:w-1/5 px-margin-mobile md:pl-margin-desktop md:pr-8 flex-shrink-0 pt-4 md:pt-48 border-b md:border-b-0 md:border-r border-outline-variant/30 mb-8 md:mb-0">
+<div class="sticky top-28 space-y-10">
+<!-- Price Range -->
+<div class="filter-group">
+<h3 class="font-label-caps text-label-caps text-primary uppercase tracking-widest mb-6">Price Range</h3>
+<div class="space-y-4">
+<input class="w-full" max="50000000" min="1000000" type="range" value="25000000"/>
+<div class="flex justify-between font-body-md text-body-md text-on-surface-variant">
+<span>$1M</span>
+<span>$50M+</span>
+</div>
+</div>
+</div>
+<!-- Property Type -->
+<div class="filter-group">
+<h3 class="font-label-caps text-label-caps text-primary uppercase tracking-widest mb-6">Property Type</h3>
+<div class="space-y-3">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="custom-checkbox" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface-variant group-hover:text-primary transition-colors">Estate</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="custom-checkbox" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface-variant group-hover:text-primary transition-colors">Penthouse</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="custom-checkbox" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface-variant group-hover:text-primary transition-colors">Villa</span>
+</label>
+</div>
+</div>
+<!-- Amenities -->
+<div class="filter-group">
+<h3 class="font-label-caps text-label-caps text-primary uppercase tracking-widest mb-6">Amenities</h3>
+<div class="space-y-3">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="custom-checkbox" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface-variant group-hover:text-primary transition-colors">Infinity Pool</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="custom-checkbox" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface-variant group-hover:text-primary transition-colors">Wine Cellar</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="custom-checkbox" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface-variant group-hover:text-primary transition-colors">Private Spa</span>
+</label>
+</div>
+</div>
+<button class="w-full py-4 border border-primary text-primary font-label-caps text-label-caps uppercase tracking-widest hover:bg-primary hover:text-on-primary transition-colors duration-300">
+                    Apply Filters
+                </button>
+</div>
+</aside>
+<!-- Gallery Grid -->
+<section class="flex-grow w-full px-margin-mobile md:pr-margin-desktop md:pl-8 md:pt-48">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-x-gutter gap-y-16">
+<!-- Property Card 1 -->
+<article class="property-card-hover bg-surface-container-lowest flex flex-col group cursor-pointer relative">
+<div class="absolute top-4 left-4 z-10 bg-primary px-3 py-1">
+<span class="font-label-caps text-label-caps text-secondary-fixed tracking-widest uppercase">Exclusive</span>
+</div>
+<div class="image-zoom-container w-full aspect-[4/3] bg-surface-variant">
+<img class="w-full h-full object-cover" data-alt="A breathtaking modern architectural estate perched on a cliffside overlooking a serene azure ocean. The minimalist structure features expansive floor-to-ceiling glass walls, sleek concrete lines, and warm timber accents. The scene is bathed in golden hour light, casting long elegant shadows and highlighting a stunning infinity pool that blends seamlessly into the horizon. The aesthetic is ultra-luxurious, emphasizing clean editorial design and sophisticated exclusivity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMNeBM7fbgjRFW4DqCaSssAdbPRAKuJN89Pi8HOUvu6i8G78ZF3sYOmvSWL7DSubGgKSiI_IOha3XSrl7LIMY1xgavMJw3C1fRiLKMGVctLBT6tXxaMK8B4V9TgQWdbXatIQDqSoVFFxtOgKnoFl015EaFQ2AA9anRrURIzXGgSvyDUAiCiwsBQT3UJlnw9sFvxfztdn_DlmtbCdIgHaemjd4oktdm4JJiLjSnZP9sZ_vLcJICjqdYEA"/>
+</div>
+<div class="p-6 md:p-8 flex flex-col gap-2">
+<h2 class="font-headline-md text-headline-md text-primary group-hover:text-secondary transition-colors">$24,500,000</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">1240 Bel Air Road, Los Angeles, CA</p>
+<div class="flex gap-4 mt-4 border-t border-outline-variant/30 pt-4">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="bed">bed</span>
+<span class="font-label-caps text-label-caps">6 BEDS</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="shower">shower</span>
+<span class="font-label-caps text-label-caps">8 BATHS</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="square_foot">square_foot</span>
+<span class="font-label-caps text-label-caps">12,500 SQ FT</span>
+</div>
+</div>
+</div>
+</article>
+<!-- Property Card 2 -->
+<article class="property-card-hover bg-surface-container-lowest flex flex-col group cursor-pointer relative md:mt-16">
+<div class="image-zoom-container w-full aspect-[4/3] bg-surface-variant">
+<img class="w-full h-full object-cover" data-alt="An opulent historic villa located in the rolling hills of Tuscany, Italy. The property boasts classic Italianate architecture with terracotta roof tiles, aged stucco walls, and intricate wrought-iron balconies. Lush, manicured gardens with tall cypress trees frame the estate. The lighting is soft and diffused, creating a timeless, romantic, and highly sophisticated editorial mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7h0NYGt2OQHVHvwba_DXUEbJzpmiGMrhHygblMxh_5PPyyi0jZnAGMxNdh_R7tA4DnS_a5l9lEi7lDvpfJQJ1-pzPnxUAyi5EdfquS5xecxUuaZQ-4fW6nkHaKdGslQqSojeUv5qPOq-RJiV_bIQ0BBkFWKJdx3mHxybuF0G4RlLMr5THNY0WXfGqwOh9YUBnexsnMQrlL2Msi4qMXytAldWBrEpwLHYYxl-0B8bnec_27CundMrFEA"/>
+</div>
+<div class="p-6 md:p-8 flex flex-col gap-2">
+<h2 class="font-headline-md text-headline-md text-primary group-hover:text-secondary transition-colors">$18,200,000</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Villa Fiorentina, Tuscany, Italy</p>
+<div class="flex gap-4 mt-4 border-t border-outline-variant/30 pt-4">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="bed">bed</span>
+<span class="font-label-caps text-label-caps">8 BEDS</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="shower">shower</span>
+<span class="font-label-caps text-label-caps">7 BATHS</span>
+</div>
+</div>
+</div>
+</article>
+<!-- Property Card 3 -->
+<article class="property-card-hover bg-surface-container-lowest flex flex-col group cursor-pointer relative">
+<div class="image-zoom-container w-full aspect-[4/3] bg-surface-variant">
+<img class="w-full h-full object-cover" data-alt="A sleek, ultra-modern penthouse apartment overlooking the vibrant skyline of Manhattan. The interior features dark charcoal walls, rich hardwood floors, and sparse, high-end minimalist furniture. Expansive windows reveal a twilight cityscape with twinkling lights. The mood is cosmopolitan, powerful, and exclusive, matching a refined dark-palette luxury aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJA6JeGdAPLBHNneZ2giYBeNwFOhfFqWmg_2QRAnh5xYJpko2c68wjo21CvfZJFnC9K2EsIsJrz-ofGMAARAEKfSvnd8td1E4Cr6ngociPqzGB15DNw__R2pFpW1e4ke57LCZrDU1eMBxL-1va_Yc24wMyDVUfaYAFxPa36UvtuZ-xtDXKM156BqP251rT9eYpuEKTkyouB2vGNnCbLJ0keedb5yE7GBH_0i7MElaRpy86fgomiAhxaA"/>
+</div>
+<div class="p-6 md:p-8 flex flex-col gap-2">
+<h2 class="font-headline-md text-headline-md text-primary group-hover:text-secondary transition-colors">$32,000,000</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">432 Park Avenue, Penthouse 82, NY</p>
+<div class="flex gap-4 mt-4 border-t border-outline-variant/30 pt-4">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="bed">bed</span>
+<span class="font-label-caps text-label-caps">4 BEDS</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="shower">shower</span>
+<span class="font-label-caps text-label-caps">5 BATHS</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="square_foot">square_foot</span>
+<span class="font-label-caps text-label-caps">8,000 SQ FT</span>
+</div>
+</div>
+</div>
+</article>
+</div>
+<!-- Pagination / Load More -->
+<div class="w-full flex justify-center mt-24">
+<button class="px-12 py-4 border border-outline-variant text-primary font-label-caps text-label-caps uppercase tracking-widest hover:bg-primary hover:text-on-primary hover:border-primary transition-all duration-300">
+                    Load More Properties
+                </button>
+</div>
+</section>
+</main>
+<!-- Footer Component -->
+<footer class="bg-primary dark:bg-surface-container-lowest full-width relative flat no shadows grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop py-16 w-full">
+<div class="md:col-span-1 mb-8 md:mb-0">
+<div class="font-display-lg-mobile md:font-display-lg text-headline-md md:text-headline-md text-secondary-fixed mb-4">
+                ESTATE ELITE
+            </div>
+<p class="font-body-md text-body-md text-on-primary-container max-w-xs">
+                Purveyors of the world's most distinguished real estate.
+            </p>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-label-caps text-label-caps text-secondary-fixed uppercase tracking-widest">Legal</h4>
+<a class="font-body-md text-body-md text-on-primary-container hover:text-secondary-container transition-colors opacity-80 hover:opacity-100 transition-opacity" href="#">Privacy Policy</a>
+<a class="font-body-md text-body-md text-on-primary-container hover:text-secondary-container transition-colors opacity-80 hover:opacity-100 transition-opacity" href="#">Terms of Service</a>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-label-caps text-label-caps text-secondary-fixed uppercase tracking-widest">Information</h4>
+<a class="font-body-md text-body-md text-on-primary-container hover:text-secondary-container transition-colors opacity-80 hover:opacity-100 transition-opacity" href="#">Cookie Policy</a>
+<a class="font-body-md text-body-md text-on-primary-container hover:text-secondary-container transition-colors opacity-80 hover:opacity-100 transition-opacity" href="#">Accessibility</a>
+</div>
+<div class="md:col-span-4 mt-12 pt-8 border-t border-inverse-surface/30 flex justify-between items-center">
+<p class="font-label-caps text-label-caps text-on-primary-container uppercase tracking-widest">
+                © 2024 ESTATE ELITE. ALL RIGHTS RESERVED.
+            </p>
+</div>
+</footer>
+</body></html>
