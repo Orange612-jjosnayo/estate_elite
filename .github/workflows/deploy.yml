@@ -1,0 +1,92 @@
+name: Deploy Staging
+
+on:
+  push:
+    branches:
+      - main
+      - master
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push Staging image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: ./Dockerfile
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository }}:latest
+            ghcr.io/${{ github.repository }}:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Deploy to VPS via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USERNAME }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          script: |
+            # Log in to GHCR on VPS
+            echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+
+            # Stop and remove existing staging container
+            docker stop estate_elite || true
+            docker rm estate_elite || true
+
+            # Run new staging container
+            docker run -d \
+              --name estate_elite \
+              --restart unless-stopped \
+              --network proxy-network \
+              -e VIRTUAL_HOST=staging.estate-elite.${{ secrets.VPS_HOST }}.nip.io \
+              -e VIRTUAL_PORT=80 \
+              ghcr.io/${{ github.repository }}:latest
+
+            # Clean up unused images
+            docker image prune -f
+
+      - name: Notify Audit to n8n
+        run: |
+          curl -X POST \
+            -H "Content-Type: application/json" \
+            -d '{
+              "repositorio": "${{ github.repository }}",
+              "url_staging": "http://staging.estate-elite.${{ secrets.VPS_HOST }}.nip.io",
+              "commit_sha": "${{ github.sha }}",
+              "rama_origen": "${{ github.ref_name }}",
+              "pr_numero": "1",
+              "enfoque_dispositivo": "desktop"
+            }' \
+            https://motion-gem-flounder.ngrok-free.dev/webhook/fea9fca6-329a-4032-b870-1c164cb33031
+      - name: Notificar a n8n para iniciar Auditoría
+        run: |
+          curl -X POST "https://motion-gem-flounder.ngrok-free.dev/webhook/fea9fca6-329a-4032-b870-1c164cb33031" \
+               -H "Content-Type: application/json" \
+               -d '{
+                     "repositorio": "${{ github.repository }}",
+                     "url_staging": "http://staging.${{ github.event.repository.name }}.8.35.194.76.nip.io",
+                     "commit_sha": "${{ github.sha }}",
+                     "rama_origen": "sec",
+                     "pr_numero": "1",
+                     "enfoque_dispositivo": "${{ vars.ENFOQUE_DISPOSITIVO }}"
+                   }'
