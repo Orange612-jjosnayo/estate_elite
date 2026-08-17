@@ -25,6 +25,10 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Downcase repo name
+        run: |
+          echo "IMAGE_NAME=$(echo "${{ github.repository }}" | tr '[:upper:]' '[:lower:]')" >> $GITHUB_ENV
+
       - name: Build and push Production image
         uses: docker/build-push-action@v5
         with:
@@ -32,8 +36,8 @@ jobs:
           file: ./Dockerfile
           push: true
           tags: |
-            ghcr.io/${{ github.repository }}:latest-prod
-            ghcr.io/${{ github.repository }}:${{ github.sha }}-prod
+            ghcr.io/${{ env.IMAGE_NAME }}:latest-prod
+            ghcr.io/${{ env.IMAGE_NAME }}:${{ github.sha }}-prod
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
@@ -58,7 +62,7 @@ jobs:
               --network proxy-network \
               -e VIRTUAL_HOST=estate-elite.${{ secrets.VPS_HOST }}.nip.io \
               -e VIRTUAL_PORT=80 \
-              ghcr.io/${{ github.repository }}:latest-prod
+              ghcr.io/${{ env.IMAGE_NAME }}:latest-prod
 
             # Clean up unused images
             docker image prune -f
